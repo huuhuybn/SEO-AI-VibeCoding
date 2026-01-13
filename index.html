@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI for SEO – Google Search Central | Course Detail</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --accent-color: #58a6ff;
+            --text-color: #c9d1d9;
+            --heading-color: #f0f6fc;
+            --ai-accent: #7e4ffb;
+            --success-color: #3fb950;
+            --warning-color: #d29922;
+            --card-border: #30363d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(88, 166, 255, 0.1) 0%, transparent 70%);
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3rem;
+            color: var(--heading-color);
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .course-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--ai-accent), var(--accent-color));
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(126, 79, 251, 0.3);
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+
+        .lesson-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 30px rgba(88, 166, 255, 0.1);
+        }
+
+        .lesson-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--ai-accent);
+        }
+
+        .lesson-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+        }
+
+        .lesson-number {
+            font-size: 0.8rem;
+            color: var(--ai-accent);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .lesson-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.75rem;
+            color: var(--heading-color);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            margin: 1.5rem 0 0.8rem;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            padding: 0.4rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        li::before {
+            content: "•";
+            color: var(--ai-accent);
+            font-weight: bold;
+        }
+
+        .demo-ai-box {
+            background: rgba(126, 79, 251, 0.05);
+            border: 1px dashed rgba(126, 79, 251, 0.4);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .demo-ai-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            color: var(--ai-accent);
+            margin-bottom: 1rem;
+        }
+
+        .result-box {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 600;
+            color: var(--success-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(to bottom, transparent, rgba(88, 166, 255, 0.05));
+        }
+
+        .closing-quote {
+            max-width: 600px;
+            margin: 0 auto;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--heading-color);
+            position: relative;
+            padding: 2rem;
+        }
+
+        .closing-quote::before, .closing-quote::after {
+            content: '"';
+            font-size: 4rem;
+            position: absolute;
+            opacity: 0.1;
+            font-family: serif;
+        }
+
+        .closing-quote::before { top: -1rem; left: 0; }
+        .closing-quote::after { bottom: -2rem; right: 0; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .lesson-title { font-size: 1.4rem; }
+            main { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="course-badge">Course: AI for SEO</div>
+        <h1>🎥 MÔ TẢ CHI TIẾT 6 BÀI QUAY</h1>
+        <p style="opacity: 0.8;">Google Search Central x AI Power</p>
+    </header>
+
+    <main>
+        <div class="lesson-grid">
+            <!-- Bài 1 -->
+            <section class="lesson-card">
+                <div class="lesson-header">
+                    <div>
+                        <div class="lesson-number">BÀI 1 • ⏱️ 15-20 PHÚT</div>
+                        <h2 class="lesson-title">Google Search hoạt động thế nào? (Crawl – Index – Serve)</h2>
+                    </div>
+                </div>
+                
+                <div class="section-title">🎯 Mục tiêu</div>
+                <p>Giúp người học hiểu bản chất SEO theo góc nhìn của Google, tránh làm SEO theo cảm tính hoặc mẹo.</p>
+
+                <div class="section-title">📚 Nội dung quay</div>
+                <ul>
+                    <li>Googlebot là gì</li>
+                    <li>Crawl, index, serve là gì</li>
+                    <li>Vì sao có trang “không lên Google”</li>
+                    <li>Mối liên hệ giữa sitemap, internal link và index</li>
+                </ul>
+
+                <div class="demo-ai-box">
+                    <div class="demo-ai-header">🤖 Demo AI</div>
+                    <p><strong>Input:</strong> Nhập danh sách URL / sitemap</p>
+                    <p><strong>AI Action:</strong> Phân loại URL có rủi ro crawl/index & giải thích lý do bằng ngôn ngữ dễ hiểu.</p>
+                </div>
+
+                <div class="result-box">
+                    <span>✅ Kết quả:</span> Người học hiểu Google đọc website ra sao và biết dùng AI để kiểm tra khả năng index.
+                </div>
+            </section>
+
+            <!-- Bài 2 -->
+            <section class="lesson-card">
+                <div class="lesson-header">
+                    <div>
+                        <div class="lesson-number">BÀI 2 • ⏱️ 15-20 PHÚT</div>
+                        <h2 class="lesson-title">Title, Meta & Snippet theo Google Guidelines</h2>
+                    </div>
+                </div>
+                
+                <div class="section-title">🎯 Mục tiêu</div>
+                <p>Giúp người học viết title & meta đúng cách, tăng CTR, không vi phạm hướng dẫn Google.</p>
+
+                <div class="section-title">📚 Nội dung quay</div>
+                <ul>
+                    <li>Google dùng title & meta như thế nào</li>
+                    <li>Các lỗi phổ biến: trùng title, nhồi keyword</li>
+                    <li>Snippet ảnh hưởng click ra sao</li>
+                </ul>
+
+                <div class="demo-ai-box">
+                    <div class="demo-ai-header">🤖 Demo AI</div>
+                    <p><strong>Input:</strong> Nhập keyword + URL</p>
+                    <p><strong>AI Action:</strong> Sinh Title chuẩn Google, Meta description < 160 ký tự & So sánh bản kém vs bản tốt.</p>
+                </div>
+
+                <div class="result-box">
+                    <span>✅ Kết quả:</span> Người học biết dùng AI để viết metadata hiệu quả, có thể áp dụng cho nhiều trang.
+                </div>
+            </section>
+
+            <!-- Bài 3 -->
+            <section class="lesson-card">
+                <div class="lesson-header">
+                    <div>
+                        <div class="lesson-number">BÀI 3 • ⏱️ 15-20 PHÚT</div>
+                        <h2 class="lesson-title">Đánh giá chất lượng content SEO (Helpful Content)</h2>
+                    </div>
+                </div>
+                
+                <div class="section-title">🎯 Mục tiêu</div>
+                <p>Giúp người học nhận diện thin content và cải thiện nội dung theo search intent.</p>
+
+                <div class="section-title">📚 Nội dung quay</div>
+                <ul>
+                    <li>Search intent là gì</li>
+                    <li>Thin content vs helpful content</li>
+                    <li>Vì sao content dài nhưng không lên top</li>
+                </ul>
+
+                <div class="demo-ai-box">
+                    <div class="demo-ai-header">🤖 Demo AI</div>
+                    <p><strong>Input:</strong> Đưa nội dung trang vào AI</p>
+                    <p><strong>AI Action:</strong> Đánh giá mức độ đáp ứng intent & gợi ý bổ sung phần thiếu (FAQ, ví dụ, bảng…).</p>
+                </div>
+
+                <div class="result-box">
+                    <span>✅ Kết quả:</span> Người học biết đánh giá và cải thiện content SEO bằng AI.
+                </div>
+            </section>
+
+            <!-- Bài 4 -->
+            <section class="lesson-card">
+                <div class="lesson-header">
+                    <div>
+                        <div class="lesson-number">BÀI 4 • ⏱️ 15-20 PHÚT</div>
+                        <h2 class="lesson-title">Structured Data & Rich Results (FAQ Schema)</h2>
+                    </div>
+                </div>
+                
+                <div class="section-title">🎯 Mục tiêu</div>
+                <p>Giúp người học hiểu schema là gì và cách dùng AI để sinh schema đúng chuẩn Google.</p>
+
+                <div class="section-title">📚 Nội dung quay</div>
+                <ul>
+                    <li>Structured data dùng để làm gì</li>
+                    <li>FAQ schema & rich results</li>
+                    <li>Khi nào nên / không nên dùng schema</li>
+                </ul>
+
+                <div class="demo-ai-box">
+                    <div class="demo-ai-header">🤖 Demo AI</div>
+                    <p><strong>Input:</strong> Đọc content page</p>
+                    <p><strong>AI Action:</strong> Sinh danh sách câu hỏi – trả lời, JSON-LD FAQ schema & Hướng dẫn test bằng Rich Results Tool.</p>
+                </div>
+
+                <div class="result-box">
+                    <span>✅ Kết quả:</span> Người học biết tạo structured data bằng AI để cải thiện hiển thị tìm kiếm.
+                </div>
+            </section>
+
+            <!-- Bài 5 -->
+            <section class="lesson-card">
+                <div class="lesson-header">
+                    <div>
+                        <div class="lesson-number">BÀI 5 • ⏱️ 15-20 PHÚT</div>
+                        <h2 class="lesson-title">Site Structure & Internal Linking</h2>
+                    </div>
+                </div>
+                
+                <div class="section-title">🎯 Mục tiêu</div>
+                <p>Giúp người học xây dựng cấu trúc website dễ crawl, dễ hiểu với sự hỗ trợ của AI.</p>
+
+                <div class="section-title">📚 Nội dung quay</div>
+                <ul>
+                    <li>Internal link quan trọng hơn backlink với site mới</li>
+                    <li>Crawl path là gì</li>
+                    <li>Anchor text nên dùng thế nào</li>
+                </ul>
+
+                <div class="demo-ai-box">
+                    <div class="demo-ai-header">🤖 Demo AI</div>
+                    <p><strong>Input:</strong> Nhập danh sách page + chủ đề</p>
+                    <p><strong>AI Action:</strong> Đề xuất trang nào link trang nào & Anchor text phù hợp.</p>
+                </div>
+
+                <div class="result-box">
+                    <span>✅ Kết quả:</span> Người học biết thiết kế internal link strategy bằng AI.
+                </div>
+            </section>
+
+            <!-- Bài 6 -->
+            <section class="lesson-card">
+                <div class="lesson-header">
+                    <div>
+                        <div class="lesson-number">BÀI 6 • ⏱️ 15-20 PHÚT</div>
+                        <h2 class="lesson-title">Google Search Console & SEO Decision Making</h2>
+                    </div>
+                </div>
+                
+                <div class="section-title">🎯 Mục tiêu</div>
+                <p>Giúp người học đọc đúng dữ liệu SEO và ra quyết định thay vì đoán mò.</p>
+
+                <div class="section-title">📚 Nội dung quay</div>
+                <ul>
+                    <li>Impression, click, CTR, position là gì</li>
+                    <li>Vì sao có impression nhưng không click</li>
+                    <li>Ưu tiên SEO dựa trên dữ liệu</li>
+                </ul>
+
+                <div class="demo-ai-box">
+                    <div class="demo-ai-header">🤖 Demo AI</div>
+                    <p><strong>Input:</strong> Import báo cáo Search Console</p>
+                    <p><strong>AI Action:</strong> Tóm tắt vấn đề SEO & Gợi ý hành động tối ưu.</p>
+                </div>
+
+                <div class="result-box">
+                    <span>✅ Kết quả:</span> Người học có thể ra quyết định SEO dựa trên dữ liệu với AI hỗ trợ.
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="closing-quote">
+            “SEO không phải là đoán thuật toán, mà là giúp Google hiểu nội dung của bạn. AI không thay SEO, nhưng giúp chúng ta làm SEO đúng và nhanh hơn.”
+        </div>
+        <p style="margin-top: 1rem; opacity: 0.6; font-size: 0.8rem;">© 2026 AI for SEO Course – Google Search Central</p>
+    </footer>
+
+</body>
+</html>
